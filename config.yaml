@@ -1,3 +1,5 @@
+source: "synthetic"
+
 serial:
   port: "COM3"
   baud_rate: 921600
