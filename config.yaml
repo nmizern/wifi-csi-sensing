@@ -1,0 +1,20 @@
+serial:
+  port: "COM3"
+  baud_rate: 921600
+
+detector:
+  algorithm: "variance"
+  window_size: 100
+  threshold: 5.0
+
+server:
+  http_port: 8080
+  websocket_path: "/ws/csi"
+
+recording:
+  enabled: false
+  output_dir: "./data/recordings"
+  format: "csv"
+
+logging:
+  level: "info"
