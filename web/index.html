@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiFi CSI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>WiFi CSI<span class="sub">live channel state</span></h1>
+  <div class="stats">
+    <div class="stat"><span class="label">link</span><span id="status" class="value off">offline</span></div>
+    <div class="stat"><span class="label">rate</span><span id="rate" class="value">0.0/s</span></div>
+    <div class="stat"><span class="label">rssi</span><span id="rssi" class="value">--</span></div>
+    <div class="stat"><span class="label">subcarriers</span><span id="subs" class="value">--</span></div>
+    <div class="stat"><span class="label">frames</span><span id="frames" class="value">0</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Amplitude per subcarrier</h2>
+    <canvas id="spectrum"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Waterfall<span class="hint">time flows right, movement shows up as vertical streaks</span></h2>
+    <canvas id="waterfall"></canvas>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

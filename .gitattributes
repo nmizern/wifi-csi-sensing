@@ -1,0 +1,6 @@
+# Go tooling expects LF, keep it that way on every machine
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.bin binary
