@@ -10,6 +10,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/nmizern/wifi-csi-sensing/internal/adapters/api"
+	"github.com/nmizern/wifi-csi-sensing/internal/adapters/serial"
 	"github.com/nmizern/wifi-csi-sensing/internal/adapters/synthetic"
 	"github.com/nmizern/wifi-csi-sensing/internal/app"
 	"github.com/nmizern/wifi-csi-sensing/internal/config"
@@ -30,7 +31,7 @@ func main() {
 	}
 	defer func() { _ = logger.Sync() }()
 
-	collector, err := newCollector(cfg)
+	collector, err := newCollector(cfg, logger)
 	if err != nil {
 		logger.Fatal("collector", zap.Error(err))
 	}
@@ -67,10 +68,12 @@ func main() {
 	}
 }
 
-func newCollector(cfg *config.Config) (ports.CSICollector, error) {
+func newCollector(cfg *config.Config, log *zap.Logger) (ports.CSICollector, error) {
 	switch cfg.Source {
 	case "synthetic":
 		return synthetic.New(), nil
+	case "serial":
+		return serial.New(cfg.Serial, log), nil
 	default:
 		return nil, fmt.Errorf("unknown source %q", cfg.Source)
 	}
