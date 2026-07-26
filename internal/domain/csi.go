@@ -13,7 +13,7 @@ type CSIFrame struct {
 	NoiseFloor  int8
 	Channel     uint8
 	Subcarriers []complex128 // per subcarrier, magnitude is amplitude, angle is phase
-	Raw         []int8
+	Raw         []int16      // gain compensated on the board
 }
 
 // Amplitudes returns the magnitude of each subcarrier

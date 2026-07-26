@@ -1,8 +1,8 @@
-source: "synthetic"
+source: "serial"
 
 serial:
-  port: "COM3"
-  baud_rate: 921600
+  port: "COM6"
+  baud_rate: 115200
 
 detector:
   algorithm: "variance"
